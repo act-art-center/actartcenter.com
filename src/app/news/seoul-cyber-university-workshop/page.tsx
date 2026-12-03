@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
@@ -84,8 +85,21 @@ export default function SeoulCyberUniversityWorkshopNews() {
             </h1>
             <div className="mt-8 space-y-5 text-base leading-8 text-charcoal/80">
               <p>
-                ACT ART CENTER는 2026년 10월, 서울사이버대학교 재학생을 대상으로 미술치료 워크숍을 진행했습니다.
+                ACT ART CENTER의 고은별 미술치료사는 2026년 11월 14일, 서울사이버대학교 재학생을 대상으로 미술치료 워크숍을 진행했습니다.
               </p>
+              <figure>
+                <Image
+                  src="/images/news/seoul-cyber-university-workshop-materials.webp"
+                  alt="미술치료 워크숍 테이블에 놓인 나무 모형과 다양한 미술 매체"
+                  width={1290}
+                  height={2254}
+                  sizes="(max-width: 768px) calc(100vw - 3rem), 768px"
+                  className="h-auto w-full rounded-xl"
+                />
+                <figcaption className="mt-2 text-center text-sm text-charcoal/60">
+                  서울사이버대학교 재학생 대상 미술치료 워크숍에 준비한 미술 매체
+                </figcaption>
+              </figure>
               <p>
                 미술 매체를 통해 자신을 돌아보고 각자의 경험을 표현하며, 서로의 이야기를 존중하는 시간으로 구성했습니다. 참여자마다 다른 표현과 속도를 존중하며 함께했습니다.
               </p>
