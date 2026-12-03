@@ -1,0 +1,110 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
+import { Container } from "@/components/shared/Container";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { SectionWrapper } from "@/components/shared/SectionWrapper";
+import { SITE_NAME, SITE_URL } from "@/lib/constants";
+
+const title = "서울사이버대학교 재학생 대상 미술치료 워크숍 진행";
+const description =
+  "서울사이버대학교 재학생과 함께 미술 매체를 통한 자기 성찰과 표현, 서로의 이야기를 존중하는 미술치료 워크숍을 진행했습니다.";
+const publishedAt = "2026-12-03";
+const canonicalUrl = `${SITE_URL}/news/seoul-cyber-university-workshop`;
+
+export const metadata: Metadata = {
+  title: `${title} — ACT ART CENTER`,
+  description,
+  alternates: { canonical: canonicalUrl },
+  openGraph: {
+    type: "article",
+    title: `${title} — ACT ART CENTER`,
+    description,
+    url: canonicalUrl,
+    publishedTime: publishedAt,
+    siteName: SITE_NAME,
+  },
+  twitter: {
+    card: "summary",
+    title: `${title} — ACT ART CENTER`,
+    description,
+  },
+};
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  headline: title,
+  description,
+  datePublished: publishedAt,
+  dateModified: publishedAt,
+  inLanguage: "ko-KR",
+  mainEntityOfPage: canonicalUrl,
+  author: {
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: SITE_URL,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: SITE_URL,
+  },
+  articleSection: "센터소식",
+};
+
+export default function SeoulCyberUniversityWorkshopNews() {
+  return (
+    <>
+      <JsonLd data={articleSchema} />
+      <div className="bg-paper pt-6">
+        <Container>
+          <Breadcrumbs
+            items={[
+              { name: "홈", href: "/" },
+              { name: "센터소식", href: "/news" },
+              { name: title, href: "/news/seoul-cyber-university-workshop" },
+            ]}
+          />
+        </Container>
+      </div>
+
+      <SectionWrapper bg="cream">
+        <Container>
+          <article className="mx-auto max-w-3xl rounded-2xl border border-charcoal/10 bg-white p-6 shadow-sm sm:p-10">
+            <div className="flex flex-wrap items-center gap-3 text-sm text-charcoal/60">
+              <span className="rounded-full bg-primary-50 px-3 py-1 font-semibold text-primary-600">
+                워크숍
+              </span>
+              <time dateTime={publishedAt}>2026.12.03</time>
+            </div>
+            <h1 className="mt-5 text-2xl font-bold leading-snug tracking-tight text-night sm:text-3xl">
+              {title}
+            </h1>
+            <div className="mt-8 space-y-5 text-base leading-8 text-charcoal/80">
+              <p>
+                ACT ART CENTER는 2026년 10월, 서울사이버대학교 재학생을 대상으로 미술치료 워크숍을 진행했습니다.
+              </p>
+              <p>
+                미술 매체를 통해 자신을 돌아보고 각자의 경험을 표현하며, 서로의 이야기를 존중하는 시간으로 구성했습니다. 참여자마다 다른 표현과 속도를 존중하며 함께했습니다.
+              </p>
+              <p>
+                학생들과 미술치료가 지닌 경험과 의미를 나누는 뜻깊은 자리였습니다.
+              </p>
+            </div>
+            <div className="mt-10 border-t border-charcoal/10 pt-5">
+              <Link
+                href="/news"
+                className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary-700 transition-colors hover:text-primary-600 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                센터소식 목록으로
+              </Link>
+            </div>
+          </article>
+        </Container>
+      </SectionWrapper>
+    </>
+  );
+}

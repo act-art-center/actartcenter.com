@@ -42,6 +42,13 @@ export const metadata: Metadata = {
 
 const newsPosts = [
   {
+    category: "워크숍",
+    title: "서울사이버대학교 재학생 대상 미술치료 워크숍 진행",
+    summary: "미술 매체로 자신을 돌아보고 각자의 경험을 표현하며, 서로의 이야기를 존중하는 시간을 가졌습니다.",
+    date: "2026.12.03",
+    href: "/news/seoul-cyber-university-workshop",
+  },
+  {
     category: "운영 안내",
     title: "상담 및 방문 사전 예약제 운영 안내",
     summary: "모든 상담과 센터 방문은 사전 예약제로 운영하며, 영업일 기준 1~2일 내 회신드립니다.",
