@@ -99,6 +99,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { ...entry("/blog", 0.8, "daily"), lastModified: new Date(latestBlogDate) },
     ...blogEntries,
     entry("/news", 0.7, "weekly"),
+    entry("/news/seoul-cyber-university-workshop", 0.6, "monthly"),
     // Booking / contact / misc
     entry("/booking", 0.7, "monthly"),
     entry("/contact", 0.6, "monthly"),
