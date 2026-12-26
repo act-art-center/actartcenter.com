@@ -11,7 +11,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --experimental-default-type=module --test src/lib/*.test.ts",
+    "test": "node --experimental-strip-types --test src/lib/*.test.ts",
     "audit:heroes": "node scripts/audit-heroes.mjs",
     "audit:live": "node scripts/audit-live-site.mjs",
     "indexnow:ping": "node scripts/indexnow-ping.mjs"
