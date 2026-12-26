@@ -155,7 +155,7 @@ export default function BookingPage() {
             <p className="mt-6 text-center text-stone text-xs">
               더 궁금하신 점은{" "}
               <Link href="/faq" className="text-primary-600 hover:text-primary-700 underline-offset-4 hover:underline">
-                FAQ 30개
+                자주 묻는 질문
               </Link>{" "}
               에서 확인하실 수 있습니다.
             </p>

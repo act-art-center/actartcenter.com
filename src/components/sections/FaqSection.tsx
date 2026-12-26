@@ -46,7 +46,6 @@ const HIGHLIGHTED_ITEMS = HIGHLIGHT_QUESTIONS.map(
 export function FaqSection({ emitJsonLd = false }: FaqSectionProps = {}) {
   const schema = emitJsonLd
     ? buildGraph(buildFaqPage(HIGHLIGHTED_ITEMS
-      .filter((item) => item.question !== "상담 비용은 얼마인가요?")
       .map((i) => ({ q: i.question, a: i.answer }))))
     : null;
 
@@ -75,6 +74,7 @@ export function FaqSection({ emitJsonLd = false }: FaqSectionProps = {}) {
                 </AccordionTrigger>
                 <AccordionContent className="text-charcoal/80 text-sm leading-relaxed pb-5">
                   {item.answer}
+                  {item.question === "상담 비용은 얼마인가요?" && (<>{" "}<Link href="/pricing" className="underline underline-offset-4">비용 안내 보기</Link></>)}
                 </AccordionContent>
               </AccordionItem>
             ))}

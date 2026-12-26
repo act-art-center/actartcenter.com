@@ -10,7 +10,7 @@ import { ACT_PROCESSES, ACT_EVIDENCE_REFS } from "@/lib/constants";
 import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "ACT(수용전념) 미술치료 — 미술치료 안에서 만나는 심리적 유연성",
+  title: "미술치료와 수용전념치료(ACT) — 미술로 기르는 심리적 유연성",
   description:
     "ACT ART CENTER는 미술치료를 중심에 두고 ACT(수용전념)의 관점을 보조적으로 통합합니다. 매체·이미지·표현 과정 안에서 감정, 생각, 가치 방향을 안전하게 탐색합니다.",
   keywords: [
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}/act-approach` },
   openGraph: {
     type: "article",
-    title: "ACT(수용전념) 미술치료 — 미술치료 안에서 만나는 6가지 과정",
+    title: "미술치료와 수용전념치료(ACT) — 미술로 기르는 심리적 유연성",
     description:
       "미술치료의 매체와 표현 과정을 중심으로 ACT 6 프로세스를 보조적으로 통합하는 접근을 안내합니다.",
     url: `${SITE_URL}/act-approach`,
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ACT(수용전념) 미술치료",
+    title: "미술치료와 수용전념치료(ACT) — 미술로 기르는 심리적 유연성",
     description: "미술치료를 중심으로 ACT 관점을 보조적으로 통합하는 안내.",
     images: ["/og/act-approach.png"],
   },
@@ -65,7 +65,7 @@ const actApproachSchema = {
     {
       "@type": "Article",
       "@id": `${SITE_URL}/act-approach#article`,
-      headline: "ACT(수용전념) 미술치료 — 미술치료 안에서 만나는 심리적 유연성",
+      headline: "미술치료와 수용전념치료(ACT) — 미술로 기르는 심리적 유연성",
       description:
         "ACT ART CENTER는 미술치료를 중심으로 ACT(수용전념)의 6가지 과정을 보조적으로 통합합니다. 매체·이미지·창작 과정 안에서 감정, 생각, 가치 방향을 안전하게 탐색하도록 안내합니다.",
       articleBody:

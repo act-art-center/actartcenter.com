@@ -589,6 +589,10 @@ export default function ChildPage() {
               방향을 나눠 주시면, 발달 단계와 주제에 맞는 프로그램을 함께
               설계해 드립니다.
             </p>
+            <p className="mt-4 text-sm text-white">
+              상담 전 <Link href="/art-therapy" className="underline underline-offset-4">미술치료 과정</Link>과{" "}
+              <Link href="/faq" className="underline underline-offset-4">자주 묻는 질문</Link>을 살펴보세요.
+            </p>
             <Link
               href="/booking"
               className="mt-8 inline-flex items-center px-8 py-4 bg-white text-primary-500 font-semibold rounded-lg hover:bg-cream transition-all"

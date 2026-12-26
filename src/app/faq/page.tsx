@@ -54,9 +54,7 @@ function inferMedicalConditions(question: string, answer: string): MedicalCondit
   return refs;
 }
 
-// 화면 본문은 보존하되, 현재 가격표와 불일치하는 과거 가격 답변은
-// 검색엔진용 FAQPage 데이터에서 제외해 잘못된 가격 인용을 막습니다.
-const faqSchemaItems = FAQ_ITEMS.filter((item) => item.question !== "상담 비용은 얼마인가요?");
+const faqSchemaItems = FAQ_ITEMS;
 
 const faqPageSchema = {
   "@context": "https://schema.org",
@@ -197,6 +195,7 @@ export default function FaqPage() {
                           </AccordionTrigger>
                           <AccordionContent className="text-charcoal/80 text-sm leading-relaxed pb-5">
                             {item.answer}
+                            {item.question === "상담 비용은 얼마인가요?" && (<>{" "}<Link href="/pricing" className="underline underline-offset-4">비용 안내 보기</Link></>)}
                           </AccordionContent>
                         </AccordionItem>
                       );
