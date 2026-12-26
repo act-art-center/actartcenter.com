@@ -25,9 +25,9 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/news`,
     images: [
       {
-        url: "/images/office-hero.jpg",
-        width: 1200,
-        height: 630,
+        url: "/characters/artty-welcome-transparent.webp",
+        width: 1024,
+        height: 1024,
         alt: "ACT ART CENTER 센터소식",
       },
     ],
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "센터소식 — ACT ART CENTER",
     description: "ACT ART CENTER의 공지사항과 프로그램 및 운영 안내를 확인합니다.",
-    images: ["/images/office-hero.jpg"],
+    images: ["/characters/artty-welcome-transparent.webp"],
   },
 };
 
@@ -110,8 +110,8 @@ export default function NewsPage() {
           </>
         }
         label="Center News"
-        imageSrc="/images/office-hero.jpg"
-        imageAlt="따뜻한 자연광이 비치는 ACT ART CENTER 내부"
+        imageSrc="/characters/artty-welcome-transparent.webp"
+        imageAlt="두 팔을 벌려 반기는 아티"
       />
 
       <div className="bg-paper pt-6 pb-2">

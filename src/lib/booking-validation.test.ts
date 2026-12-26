@@ -20,6 +20,11 @@ test("accepts and trims a valid booking", () => {
   }
 });
 
+test("counts digits rather than phone separators", () => {
+  assert.equal(validateBookingInput({ name: "test", phone: "1-----2" }).ok, false);
+  assert.equal(validateBookingInput({ name: "test", phone: "+82 10-1234-5678" }).ok, true);
+});
+
 test("rejects malformed and oversized input", () => {
   assert.equal(validateBookingInput({ name: "", phone: "" }).ok, false);
   assert.equal(

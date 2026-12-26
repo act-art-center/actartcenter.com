@@ -1,8 +1,9 @@
 "use client";
 
-import Image from "next/image";
+import { PageHero } from "@/components/shared/PageHero";
 import Link from "next/link";
 import { Container } from "@/components/shared/Container";
+import { heroImage } from "@/lib/hero-registry";
 import { SectionWrapper } from "@/components/shared/SectionWrapper";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
@@ -90,27 +91,12 @@ export default function FaqPage() {
     <>
       <JsonLd data={faqPageSchema} />
       {/* Hero */}
-      <section className="relative min-h-[40vh] lg:min-h-[50vh] flex items-end overflow-hidden">
-        <Image
-          src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1920&q=80"
-          alt="자주 묻는 질문"
-          fill
-          priority
-          className="object-cover"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-night/70 via-night/30 to-night/10" />
-        <Container className="relative z-10 pb-12 lg:pb-16 pt-32">
-          <p className="text-white/60 text-xs font-medium tracking-widest uppercase mb-3">FAQ</p>
-          <h1 className="text-white text-3xl lg:text-5xl font-extrabold tracking-tight leading-[1.1]">
-            궁금한 점을 확인해 보세요
-          </h1>
-          <p className="mt-4 text-white/80 max-w-xl text-lg leading-relaxed">
-            처음 오시는 분부터 세션 중간에 궁금하실 수 있는 질문까지, 여섯 주제로 정리했습니다.
-            더 궁금하신 점은 편하게 문의해 주세요.
-          </p>
-        </Container>
-      </section>
+      <PageHero
+        label="FAQ"
+        title="궁금한 점을 확인해 보세요"
+        subtitle="처음 오시는 분부터 세션 중간에 궁금하실 수 있는 질문까지, 여섯 주제로 정리했습니다. 더 궁금하신 점은 편하게 문의해 주세요."
+        {...heroImage("faq")}
+      />
 
       {/* Breadcrumbs + intro + category nav */}
       <div className="bg-paper pt-6 pb-2">

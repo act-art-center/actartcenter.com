@@ -6,7 +6,8 @@ import { BLOG_POSTS } from "@/lib/blog-data";
 // ISO 8601 (YYYY-MM-DD). B2 spec §18.3 규정.
 const PAGE_LAST_MODIFIED: Record<string, string> = {
   "/": "2026-07-24",
-  "/art-therapy": "2026-07-24",
+  "/art-therapy": "2026-12-27",
+  "/blog/art-therapy-science": "2026-12-27",
   "/act-approach": "2026-04-19",
   "/services": "2026-04-19",
   "/services/individual": "2026-04-19",
@@ -68,7 +69,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
   const blogEntries: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: new Date(isoFromKoreanDate(post.date)),
+    lastModified: new Date(PAGE_LAST_MODIFIED[`/blog/${post.slug}`] ?? isoFromKoreanDate(post.date)),
     changeFrequency: "monthly",
     priority: 0.6,
   }));

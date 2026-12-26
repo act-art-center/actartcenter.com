@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Container";
+import { heroImage } from "@/lib/hero-registry";
 import { SectionWrapper } from "@/components/shared/SectionWrapper";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { SITE_URL } from "@/lib/constants";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     title: "ACTIE와 ARTTY | ACT ART CENTER",
     description: "미술치료 여정에 함께하는 두 안내자 ACTIE와 ARTTY를 소개합니다.",
     url: `${SITE_URL}/characters`,
-    images: [{ url: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=1920&q=80", width: 1600, height: 900, alt: "ACTIE와 ARTTY" }],
+    images: [{ url: `${SITE_URL}${heroImage("characters").imageSrc}`, width: 1376, height: 768, alt: heroImage("characters").imageAlt }],
   },
 };
 
@@ -82,6 +83,7 @@ const moments = [
   },
   {
     title: "동행하며 앞서지 않는 미술치료사",
+    embeddedCopyright: true,
     image: "/characters/therapist/two-women-walking-flowers-brush-transparent.webp",
     body: "미술치료사는 한 사람의 속도와 선택을 존중하며, 미술로 마음을 살피는 길을 곁에서 함께 걸어갑니다.",
   },
@@ -94,8 +96,7 @@ export default function CharactersPage() {
         title="ACTIE 와 ARTTY"
         subtitle="ACT ART CENTER의 미술치료 여정에 함께하는 두 안내자입니다. 감정과 가치를 살피는 ACTIE, 색과 이미지로 표현을 돕는 ARTTY를 소개합니다."
         label="ACT ART CENTER Characters"
-        imageSrc="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=1920&q=80"
-        imageAlt="캔버스와 물감이 있는 미술 작업 이미지"
+        {...heroImage("characters")}
       />
 
       <div className="bg-paper pt-6 pb-2">
@@ -183,12 +184,12 @@ export default function CharactersPage() {
             </h2>
             <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
               {moments.slice(6).map((moment) => (
-                <article key={moment.title} className="bg-white rounded-2xl p-5">
-                  <div className="rounded-xl bg-white overflow-hidden">
-                    <div className="relative aspect-square">
+                <article key={moment.title} className="bg-white rounded-2xl p-5 md:row-span-3 md:grid md:grid-rows-subgrid md:gap-y-0">
+                  <div className="flex flex-col rounded-xl bg-white">
+                    <div className="relative aspect-square w-full grow">
                       <Image src={moment.image} alt={moment.title} fill className="object-contain" sizes="(max-width: 768px) 100vw, 260px" />
                     </div>
-                    {moment.image !== "/characters/therapist/two-women-walking-flowers-brush-transparent.webp" && (
+                    {!moment.embeddedCopyright && (
                       <p className="bg-white py-2 text-center text-[11px] leading-relaxed text-charcoal/45">
                         (c)ACT ART CENTER
                       </p>

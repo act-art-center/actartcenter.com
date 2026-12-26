@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/shared/Container";
+import { heroImage } from "@/lib/hero-registry";
 import { SectionWrapper } from "@/components/shared/SectionWrapper";
 import { PageHero } from "@/components/shared/PageHero";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -79,8 +80,7 @@ export default function ServicesPage() {
         title="미술심리치료 프로그램"
         subtitle="그림과 조형 활동은 표현을 넘어, 작품을 매개로 한 경험을 자각과 수용, 삶의 가치 인식으로 자연스럽게 확장합니다."
         label="Programs"
-        imageSrc="https://images.unsplash.com/photo-1544967082-d9d25d867d66?w=1920&q=80"
-        imageAlt="미술치료 서비스 공간"
+        {...heroImage("services-hub")}
       />
 
       <div className="bg-paper pt-6 pb-2">

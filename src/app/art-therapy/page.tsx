@@ -284,7 +284,14 @@ export default function ArtTherapyPage() {
                 </details>
               ))}
             </div>
-            <p className="mt-8 text-sm text-charcoal/70">
+            <p className="mt-8 text-sm leading-relaxed text-charcoal/75">
+              불안이 줄어드는 데 미술치료가 얼마나 도움이 될까요?{" "}
+              <Link href="/blog/art-therapy-science" className="font-medium text-primary-500 underline underline-offset-4">
+                미술치료 효과의 과학적 근거
+              </Link>
+              에서 성인 대상 연구 결과와 한계를 살펴보세요.
+            </p>
+            <p className="mt-4 text-sm text-charcoal/70">
               비용·예약·회기 관련 질문은{" "}
               <Link href="/faq" className="font-medium text-primary-500 hover:underline underline-offset-4">
                 미술치료 FAQ 전체 보기

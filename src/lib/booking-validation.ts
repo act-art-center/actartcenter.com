@@ -69,7 +69,7 @@ export function validateBookingInput(value: unknown): BookingValidationResult {
     return { ok: false, error: "이름은 80자 이하로 입력해주세요." };
   }
   if (
-    data.phone.length < 7 ||
+    data.phone.replace(/\D/g, "").length < 7 ||
     data.phone.length > 40 ||
     !/^[0-9+()\-\s.]+$/.test(data.phone)
   ) {

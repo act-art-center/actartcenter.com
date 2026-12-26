@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/shared/Container";
+import { heroImage } from "@/lib/hero-registry";
 import { SectionWrapper } from "@/components/shared/SectionWrapper";
 import { PageHero } from "@/components/shared/PageHero";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -165,8 +166,7 @@ export default function TeamPage() {
         title="미술치료사 소개"
         subtitle="미술과 심리치료 모두에서 깊은 전문성을 갖춘 치료사가 함께합니다."
         label="Our Team"
-        imageSrc="https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?w=1920&q=80"
-        imageAlt="물감이 섞인 추상 미술 이미지"
+        {...heroImage("team")}
       />
 
       <div className="bg-paper pt-6 pb-2">

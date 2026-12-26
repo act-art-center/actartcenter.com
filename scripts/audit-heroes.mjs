@@ -13,6 +13,7 @@
  * 실패 시 exit 1, 성공 시 exit 0.
  */
 
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
@@ -55,10 +56,22 @@ function main() {
     process.exit(1);
   }
 
+  const blog = readFileSync(resolve(__dirname, "../src/lib/blog-data.ts"), "utf8");
+  const posts = [...blog.matchAll(/slug:\s*"([^"]+)"[\s\S]*?image:\s*"([^"]+)"/g)];
+  if (!posts.length || posts.length !== (blog.match(/slug:\s*"/g) || []).length) throw Error("Incomplete blog audit");
+  for (const [, slug, imageUrl] of posts) {
+    const id = `blog-${slug}`;
+    const registered = entries.find(e => e.id === id);
+    if (registered && registered.imageUrl !== imageUrl) throw Error(`Cover mismatch: ${slug}`);
+    if (!registered) entries.push({ id, imageUrl });
+  }
   const seen = new Map();
   const duplicates = [];
   for (const { id, imageUrl } of entries) {
-    const key = normalizeImageKey(imageUrl);
+    const path = normalizeImageKey(imageUrl);
+    const key = path.startsWith("/")
+      ? createHash("sha256").update(readFileSync(resolve(__dirname, "../public", path.slice(1)))).digest("hex")
+      : path;
     const prior = seen.get(key);
     if (prior) {
       duplicates.push({ key, priorId: prior, newId: id });

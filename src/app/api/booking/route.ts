@@ -12,6 +12,12 @@ const RECIPIENTS = ["actartkorea@gmail.com"];
 
 export async function POST(request: Request) {
   try {
+    if (request.headers.get("sec-fetch-site") === "cross-site") {
+      return NextResponse.json({ error: "홈페이지에서 다시 시도해주세요." }, { status: 403 });
+    }
+    if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
+      return NextResponse.json({ error: "예약 정보 형식을 확인해주세요." }, { status: 415 });
+    }
     const declaredLength = Number(request.headers.get("content-length") || 0);
     if (declaredLength > MAX_BOOKING_BODY_BYTES) {
       return NextResponse.json(
@@ -123,7 +129,7 @@ export async function POST(request: Request) {
     });
 
     if (error) {
-      console.error("Resend error:", error);
+      console.error("Booking delivery failed");
       return NextResponse.json(
         { error: "이메일 발송에 실패했습니다. 다시 시도해주세요." },
         { status: 500 }
@@ -131,8 +137,8 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ success: true, message: "예약 문의가 접수되었습니다." });
-  } catch (err) {
-    console.error("Booking API error:", err);
+  } catch {
+    console.error("Booking request failed");
     return NextResponse.json(
       { error: "예약 문의 처리 중 오류가 발생했습니다." },
       { status: 500 }

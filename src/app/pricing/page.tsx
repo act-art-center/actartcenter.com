@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/shared/Container";
+import { heroImage } from "@/lib/hero-registry";
 import { PageHero } from "@/components/shared/PageHero";
 import { SectionWrapper } from "@/components/shared/SectionWrapper";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -289,8 +290,7 @@ export default function PricingPage() {
         title="ACT ART CENTER 비용 안내"
         subtitle="투명한 비용 정책을 지향합니다. 첫 상담에서 상황에 맞는 프로그램과 비용을 안내드립니다."
         label="Pricing"
-        imageSrc="https://images.unsplash.com/photo-1456086272160-b28b0645b729?w=1920&q=80"
-        imageAlt="ACT ART CENTER 비용 안내"
+        {...heroImage("pricing")}
       />
 
       <div className="bg-paper pt-6 pb-2">

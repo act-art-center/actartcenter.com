@@ -36,54 +36,70 @@ export function normalizeImageKey(url: string): string {
   return url.split("?")[0];
 }
 
-export const HERO_REGISTRY: HeroSlot[] = [
+export const HERO_REGISTRY = [
+  {
+    id: "blog-scribble-art-therapy-finding-a-path",
+    page: "/blog/scribble-art-therapy-finding-a-path",
+    imageUrl: "/characters/artty/artty-writing-desk.jpg",
+    imageAlt: "책상 앞에서 연필을 든 아티",
+    category: "blog",
+  },
+  {
+    id: "news",
+    page: "/news",
+    imageUrl: "/characters/artty-welcome-transparent.webp",
+    imageAlt: "두 팔을 벌려 반기는 아티",
+    category: "page",
+  },
   // ── Top-level pages ───────────────────────────────────────────────
   {
     id: "team",
     page: "/team",
-    imageUrl:
-      "/characters/twins-together-transparent.webp",
-    imageAlt: "ACT ART CENTER 전문가",
+    imageUrl: "/characters/therapist/therapist-calm-counseling-transparent.webp",
+    imageAlt: "책을 펼쳐 든 미술치료사 Stella",
     category: "page",
   },
   {
     id: "pricing",
     page: "/pricing",
-    imageUrl:
-      "/characters/acttie-laptop-transparent.webp",
-    imageAlt: "ACT ART CENTER 비용 안내",
+    imageUrl: "/characters/acttie-laptop-transparent.webp",
+    imageAlt: "노트북으로 비용 안내를 살펴보는 ACTIE",
     category: "page",
   },
   {
     id: "act-approach",
     page: "/act-approach",
-    imageUrl:
-      "/characters/twins-together-transparent.webp",
-    imageAlt: "ACT 수용전념치료 접근법",
+    imageUrl: "/characters/actie/actie-telescope-transparent.webp",
+    imageAlt: "망원경으로 먼 곳을 바라보는 ACTIE",
     category: "page",
   },
   {
     id: "faq",
     page: "/faq",
-    imageUrl:
-      "/characters/acttie-reading-transparent.webp",
-    imageAlt: "자주 묻는 질문",
+    imageUrl: "/characters/artty-thoughtful-transparent.webp",
+    imageAlt: "턱에 손을 대고 생각하는 ARTTY",
     category: "page",
   },
   {
     id: "blog-hub",
     page: "/blog",
-    imageUrl:
-      "/characters/acttie-reading-transparent.webp",
-    imageAlt: "블로그 — 미술치료 이야기",
+    imageUrl: "/characters/acttie-reading-transparent.webp",
+    imageAlt: "책을 읽는 ACTIE",
     category: "page",
   },
   {
     id: "services-hub",
     page: "/services",
-    imageUrl:
-      "/characters/twins-together-transparent.webp",
-    imageAlt: "서비스 안내",
+    imageUrl: "/characters/session/adult-individual-art-therapy-transparent.webp",
+    imageAlt: "미술치료사와 참여자가 함께 그림을 그리는 모습",
+    category: "page",
+  },
+
+  {
+    id: "characters",
+    page: "/characters",
+    imageUrl: "/characters/twins-together-transparent.webp",
+    imageAlt: "손을 잡고 나란히 선 ACTIE와 ARTTY",
     category: "page",
   },
 
@@ -91,9 +107,8 @@ export const HERO_REGISTRY: HeroSlot[] = [
   {
     id: "home-philosophy",
     page: "/#philosophy",
-    imageUrl:
-      "/characters/twins-together-transparent.webp",
-    imageAlt: "자연광이 드는 따뜻한 아틀리에 공간",
+    imageUrl: "/characters/artty-paint-transparent.webp",
+    imageAlt: "큰 붓을 들고 있는 ARTTY",
     category: "section",
   },
 
@@ -101,52 +116,52 @@ export const HERO_REGISTRY: HeroSlot[] = [
   {
     id: "blog-art-therapy-science",
     page: "/blog/art-therapy-science",
-    imageUrl:
-      "/characters/artty-scenes-transparent.webp",
+    imageUrl: "/characters/therapist/therapist-desk-writing-transparent.webp",
     imageAlt: "미술치료 효과의 과학적 근거",
     category: "blog",
   },
   {
     id: "blog-act-6-processes",
     page: "/blog/act-6-processes",
-    imageUrl:
-      "/characters/twins-together-transparent.webp",
+    imageUrl: "/characters/actie/actie-stairs-goal-transparent.webp",
     imageAlt: "ACT의 6가지 핵심 프로세스",
     category: "blog",
   },
   {
     id: "blog-anxiety-art-therapy",
     page: "/blog/anxiety-art-therapy",
-    imageUrl:
-      "/characters/artty-thoughtful-transparent.webp",
+    imageUrl: "/characters/actie/actie-self-hug-acceptance-transparent.webp",
     imageAlt: "불안을 그림으로 표현하기",
     category: "blog",
   },
   {
     id: "blog-mindfulness-drawing",
     page: "/blog/mindfulness-drawing",
-    imageUrl:
-      "/characters/acttie-reading-transparent.webp",
+    imageUrl: "/characters/actie/actie-writing-desk-transparent.webp",
     imageAlt: "마음챙김 드로잉: 현재에 머무르기",
     category: "blog",
   },
   {
     id: "blog-trauma-art-expression",
     page: "/blog/trauma-art-expression",
-    imageUrl:
-      "/characters/artty-paint-transparent.webp",
+    imageUrl: "/characters/actie/actie-walking-backpack-transparent.webp",
     imageAlt: "트라우마와 미술 표현의 관계",
     category: "blog",
   },
   {
     id: "blog-values-vision-board",
     page: "/blog/values-vision-board",
-    imageUrl:
-      "/characters/twins-together-transparent.webp",
+    imageUrl: "/characters/actie/actie-values-notes-transparent.webp",
     imageAlt: "가치 탐색: 비전 보드 만들기",
     category: "blog",
   },
-];
+] as const satisfies readonly HeroSlot[];
+
+export function heroImage(id: (typeof HERO_REGISTRY)[number]["id"]) {
+  const slot = HERO_REGISTRY.find((item) => item.id === id);
+  if (!slot) throw new Error(`Unknown hero: ${id}`);
+  return { imageSrc: slot.imageUrl, imageAlt: slot.imageAlt };
+}
 
 /**
  * 중복 가드 — 빌드 시 또는 audit script 에서 import 해서 호출.

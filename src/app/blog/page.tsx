@@ -2,9 +2,11 @@
 
 import { useState, useMemo } from "react";
 import Image from "next/image";
+import { PageHero } from "@/components/shared/PageHero";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { Container } from "@/components/shared/Container";
+import { heroImage } from "@/lib/hero-registry";
 import { SectionWrapper } from "@/components/shared/SectionWrapper";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { BLOG_POSTS, BLOG_CATEGORIES } from "@/lib/blog-data";
@@ -28,28 +30,12 @@ export default function BlogPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative min-h-[40vh] lg:min-h-[50vh] flex items-end overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="https://images.unsplash.com/photo-1471897488648-5eae4ac6686b?w=1920&q=80"
-            alt="블로그 — 미술치료 이야기"
-            fill
-            priority
-            className="object-cover"
-            sizes="100vw"
-          />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-night/70 via-night/30 to-night/10" />
-        <Container className="relative z-10 pb-12 lg:pb-16 pt-32">
-          <p className="text-white/60 text-xs font-medium tracking-widest uppercase mb-3">Blog</p>
-          <h1 className="text-white text-3xl lg:text-5xl font-extrabold tracking-tight leading-[1.1]">
-            미술치료 이야기
-          </h1>
-          <p className="mt-4 text-white/80 max-w-xl text-lg leading-relaxed">
-            미술치료 안에서 만나는 마음의 변화와 표현의 과정을 따뜻하게 나눕니다.
-          </p>
-        </Container>
-      </section>
+      <PageHero
+        label="Blog"
+        title="미술치료 이야기"
+        subtitle="미술치료 안에서 만나는 마음의 변화와 표현의 과정을 따뜻하게 나눕니다."
+        {...heroImage("blog-hub")}
+      />
 
       <SectionWrapper bg="cream" className="overflow-hidden">
         <Container className="relative">

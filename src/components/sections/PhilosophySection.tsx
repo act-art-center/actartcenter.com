@@ -2,18 +2,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { SectionWrapper } from "@/components/shared/SectionWrapper";
 import { Container } from "@/components/shared/Container";
+import { heroImage } from "@/lib/hero-registry";
 
 export function PhilosophySection() {
+  const { imageSrc, imageAlt } = heroImage("home-philosophy");
   return (
-    <SectionWrapper bg="paper">
+    <SectionWrapper id="philosophy" bg="paper">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Image */}
           <div className="rounded-2xl overflow-hidden bg-white order-2 lg:order-1">
             <div className="relative aspect-[4/3]">
               <Image
-                src="/characters/artty-paint-transparent.webp"
-                alt="큰 붓을 들고 있는 ARTTY"
+                src={imageSrc}
+                alt={imageAlt}
                 fill
                 className="object-contain bg-white p-4 lg:p-6"
                 sizes="(max-width: 1024px) 100vw, 50vw"
