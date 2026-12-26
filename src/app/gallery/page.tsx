@@ -127,6 +127,9 @@ export default function GalleryPage() {
                   >
                     서비스 전체 보기
                   </Link>
+                  <Link href="/contact" className="inline-flex items-center px-5 py-2.5 text-white font-semibold rounded-lg border border-white/20 hover:bg-white/10 transition-colors text-sm">
+                    오시는 길
+                  </Link>
                 </div>
               </div>
             </div>
