@@ -27,17 +27,6 @@ export const BLOG_CATEGORIES = [
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    slug: "scribble-art-therapy-finding-a-path",
-    title: "난화 미술치료: 선 사이에서 길을 발견한 다음에는요?",
-    excerpt: "선에서 발견한 모양을 어떻게 이어 갈지 그린 사람이 선택하고, 치료사가 함께 살피는 과정을 소개합니다.",
-    category: "미술치료",
-    seoKeywords: ["난화 미술치료", "난화 기법", "미술치료사와 그림 보기"],
-    image: "/characters/artty/artty-writing-desk.jpg",
-    date: "2026년 12월 27일",
-    author: "고은별",
-    readTime: "3분",
-  },
-  {
     slug: "safety-neuroscience-art-therapy-reflection",
     title: "안전이 쌓일 때, 마음은 조금씩 움직입니다",
     excerpt: "심리치료의 반응성을 설명하는 신경과학 원리를 살펴보고, 반복되는 안전한 관계와 미술 표현의 경험, 치료사의 반응작업과 슈퍼비전이 지닌 의미를 돌아봅니다.",

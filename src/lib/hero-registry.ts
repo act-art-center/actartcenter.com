@@ -38,13 +38,6 @@ export function normalizeImageKey(url: string): string {
 
 export const HERO_REGISTRY = [
   {
-    id: "blog-scribble-art-therapy-finding-a-path",
-    page: "/blog/scribble-art-therapy-finding-a-path",
-    imageUrl: "/characters/artty/artty-writing-desk.jpg",
-    imageAlt: "책상 앞에서 연필을 든 아티",
-    category: "blog",
-  },
-  {
     id: "news",
     page: "/news",
     imageUrl: "/characters/artty-welcome-transparent.webp",
