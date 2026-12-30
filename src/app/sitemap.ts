@@ -7,10 +7,11 @@ import { BLOG_POSTS } from "@/lib/blog-data";
 const PAGE_LAST_MODIFIED: Record<string, string> = {
   "/": "2026-07-24",
   "/art-therapy": "2026-12-27",
+  "/art-therapy/fertility": "2026-12-30",
   "/blog/art-therapy-science": "2026-12-27",
   "/act-approach": "2026-04-19",
   "/services": "2026-04-19",
-  "/services/individual": "2026-04-19",
+  "/services/individual": "2026-12-30",
   "/services/group": "2026-04-19",
   "/services/child": "2026-04-19",
   "/services/online": "2026-04-19",
@@ -79,6 +80,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/", 1.0, "weekly"),
     // Hubs
     entry("/art-therapy", 0.95, "monthly"),
+    entry("/art-therapy/fertility", 0.8, "monthly"),
     entry("/act-approach", 0.9, "monthly"),
     entry("/services", 0.9, "monthly"),
     // Service leaves

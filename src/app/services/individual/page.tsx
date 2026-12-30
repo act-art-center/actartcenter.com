@@ -296,8 +296,9 @@ export default function IndividualPage() {
                 <span className="px-3 py-1.5 bg-cream rounded-lg text-sm text-charcoal/70">1:1 맞춤 설계</span>
                 <span className="px-3 py-1.5 bg-cream rounded-lg text-sm text-charcoal/70">사전 예약제</span>
               </div>
-              <p className="mt-4 text-charcoal/60 text-sm">
-                비용 안내는 <Link href="/pricing" className="text-primary-500 underline underline-offset-2">비용 페이지</Link>에서 확인하실 수 있습니다.
+              <p className="mt-4 text-charcoal/80 text-sm leading-relaxed">
+                첫 상담은 30분간 무료로 진행합니다. 성인 개인 미술치료 비용은 개인별로 달라 상담 후 안내합니다.{" "}
+                <Link href="/pricing" className="text-primary-500 underline underline-offset-2">프로그램별 비용 안내 보기</Link>
               </p>
               <Link
                 href="/booking"
@@ -348,6 +349,19 @@ export default function IndividualPage() {
                 <p className="mt-2 text-charcoal/70 text-sm leading-relaxed">{item.description}</p>
               </div>
             ))}
+          </div>
+          <div className="mt-8 max-w-2xl break-keep">
+            <h3 className="text-night font-semibold">난임 시술 결과를 기다리는 시간</h3>
+            <p className="mt-2 text-sm leading-relaxed text-charcoal/80">
+              주변에서 소식을 물을 때마다 무슨 말을 해야 할지 막막하다면,
+              그때의 마음부터 그림으로 표현해 볼 수 있습니다.
+            </p>
+            <Link
+              href="/art-therapy/fertility"
+              className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-primary-600 underline underline-offset-4 hover:text-primary-800 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+            >
+              난임 과정의 개인 미술치료 알아보기
+            </Link>
           </div>
         </Container>
       </SectionWrapper>
