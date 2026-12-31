@@ -533,6 +533,12 @@ export default function ProtectivePage() {
                 반복 상실·파트너 역동 주제를 한국 난임 클리닉 현장 맥락으로
                 번역하는 작업입니다.
               </p>
+              <Link
+                href="/art-therapy/fertility"
+                className="mt-3 inline-flex min-h-11 items-center break-keep text-sm font-semibold leading-relaxed text-night underline underline-offset-4 hover:text-primary-800 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+              >
+                난임 시술 결과를 기다리는 동안, 개인 미술치료는 어떻게 진행되나요?
+              </Link>
               <div className="mt-6 space-y-4">
                 {infertilityFocus.map((i) => (
                   <div
