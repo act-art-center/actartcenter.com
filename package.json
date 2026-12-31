@@ -7,6 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node --experimental-strip-types scripts/posting-gate.mjs",
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",

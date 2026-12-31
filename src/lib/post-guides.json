@@ -1,0 +1,267 @@
+{
+  "art-therapy-clinical-neuroscience-book-review": {
+    "related": [
+      "art-therapy-relational-neuroscience-review"
+    ],
+    "question": "미술치료와 임상신경과학은 어떻게 연결되나요?",
+    "path": "/art-therapy",
+    "cta": "미술치료가 진행되는 방식 알아보기"
+  },
+  "safety-neuroscience-art-therapy-reflection": {
+    "related": [
+      "art-based-supervision-response-art-reflection",
+      "trauma-art-expression"
+    ],
+    "question": "치료사는 언제 설명을 멈추나요?",
+    "path": "/team",
+    "cta": "미술치료사의 이력과 전문 영역 보기"
+  },
+  "the-rabbit-listened-art-therapist-reflection": {
+    "related": [
+      "parent-words-for-child-drawing"
+    ],
+    "question": "그림을 보여줄 때 꼭 말을 건네야 할까요?",
+    "path": "/team",
+    "cta": "미술치료사의 이력과 전문 영역 보기"
+  },
+  "art-therapy-sourcebook-review": {
+    "related": [
+      "art-therapy-not-drawing-skill"
+    ],
+    "question": "그림이 낯선 독자는 어디부터 읽을까요?",
+    "path": "/art-therapy",
+    "cta": "미술치료가 진행되는 방식 알아보기"
+  },
+  "handbook-of-art-therapy-case-dalley-review": {
+    "related": [
+      "viewing-art-before-interpretation"
+    ],
+    "question": "이미지를 세 번째 존재라고 부르는 이유는 뭔가요?",
+    "path": "/art-therapy",
+    "cta": "미술치료가 진행되는 방식 알아보기"
+  },
+  "person-centered-expressive-arts-creative-connection-review": {
+    "related": [
+      "art-therapy-media-helper-friends"
+    ],
+    "question": "창조적 연결은 어떻게 경험할 수 있나요?",
+    "path": "/art-therapy",
+    "cta": "미술치료가 진행되는 방식 알아보기"
+  },
+  "art-therapy-relational-neuroscience-review": {
+    "related": [
+      "art-therapy-clinical-neuroscience-book-review"
+    ],
+    "question": "이 책에서 관계는 그림을 그리는 일과 어떻게 이어지나요?",
+    "path": "/art-therapy",
+    "cta": "미술치료가 진행되는 방식 알아보기"
+  },
+  "scribble-art-therapy-present-self": {
+    "related": [
+      "mindfulness-drawing"
+    ],
+    "question": "난화를 그린 뒤 무엇을 살펴보나요?",
+    "path": "/art-therapy",
+    "cta": "미술치료가 진행되는 방식 알아보기"
+  },
+  "viewing-art-before-interpretation": {
+    "related": [
+      "self-in-picture-gisela-schmeer-review",
+      "handbook-of-art-therapy-case-dalley-review"
+    ],
+    "question": "그림을 처음 볼 때 어떤 질문이 좋을까요?",
+    "path": "/art-therapy",
+    "cta": "미술치료가 진행되는 방식 알아보기"
+  },
+  "art-therapy-emotion-regulation": {
+    "related": [
+      "anxiety-art-therapy",
+      "grief-art-therapy-loss-recovery"
+    ],
+    "question": "감정을 색으로 옮긴 다음에는 뭘 하나요?",
+    "path": "/services/individual",
+    "cta": "성인 개인 미술치료 안내 보기"
+  },
+  "art-based-supervision-response-art-reflection": {
+    "related": [
+      "safety-neuroscience-art-therapy-reflection"
+    ],
+    "question": "반응작업은 누구의 반응을 살피나요?",
+    "path": "/team",
+    "cta": "미술치료사의 이력과 전문 영역 보기"
+  },
+  "art-therapy-an-introduction-rubin-review": {
+    "related": [
+      "kramer-naumburg-art-therapy-perspectives"
+    ],
+    "question": "미술치료를 처음 공부할 때 무엇을 짚어 주나요?",
+    "path": "/art-therapy",
+    "cta": "미술치료가 진행되는 방식 알아보기"
+  },
+  "self-in-picture-gisela-schmeer-review": {
+    "related": [
+      "viewing-art-before-interpretation",
+      "pediatric-cancer-drawings-art-therapy-susan-bach-review"
+    ],
+    "question": "작게 그린 인물은 어떻게 이해할까요?",
+    "path": "/art-therapy",
+    "cta": "미술치료가 진행되는 방식 알아보기"
+  },
+  "pediatric-cancer-drawings-art-therapy-susan-bach-review": {
+    "related": [
+      "child-lines-colors-art-therapy"
+    ],
+    "question": "아이의 그림을 여러 장 함께 보는 이유는 뭔가요?",
+    "path": "/art-therapy",
+    "cta": "미술치료가 진행되는 방식 알아보기"
+  },
+  "winnicott-container-art-therapy": {
+    "related": [
+      "winnicott-holding-environment-art-therapy"
+    ],
+    "question": "홀딩과 담아내기는 같은 말인가요?",
+    "path": "/art-therapy",
+    "cta": "미술치료가 진행되는 방식 알아보기"
+  },
+  "winnicott-holding-environment-art-therapy": {
+    "related": [
+      "safe-paper-art-therapy-room",
+      "winnicott-container-art-therapy"
+    ],
+    "question": "미술치료에서 안아주는 환경이란 무엇인가요?",
+    "path": "/art-therapy",
+    "cta": "미술치료가 진행되는 방식 알아보기"
+  },
+  "pause-and-breathe-before-a-drawing": {
+    "related": [
+      "unfinished-drawing-art-therapy",
+      "caregiver-fatigue-art-therapy"
+    ],
+    "question": "그릴 힘이 별로 없는 날은 어떻게 시작하나요?",
+    "path": "/services/individual",
+    "cta": "성인 개인 미술치료 안내 보기"
+  },
+  "art-therapy-media-helper-friends": {
+    "related": [
+      "scribble-art-therapy-present-self",
+      "person-centered-expressive-arts-creative-connection-review"
+    ],
+    "question": "미술치료 매체는 누가 고르나요?",
+    "path": "/art-therapy",
+    "cta": "미술치료가 진행되는 방식 알아보기"
+  },
+  "kramer-naumburg-art-therapy-perspectives": {
+    "related": [
+      "art-therapy-an-introduction-rubin-review"
+    ],
+    "question": "두 사람은 미술치료의 어디에 주목했나요?",
+    "path": "/art-therapy",
+    "cta": "미술치료가 진행되는 방식 알아보기"
+  },
+  "grief-art-therapy-loss-recovery": {
+    "related": [
+      "pause-and-breathe-before-a-drawing"
+    ],
+    "question": "떠나보낸 사람을 꼭 그려야 하나요?",
+    "path": "/services/individual",
+    "cta": "성인 개인 미술치료 안내 보기"
+  },
+  "art-therapy-not-drawing-skill": {
+    "related": [
+      "art-therapy-media-helper-friends",
+      "art-therapy-sourcebook-review"
+    ],
+    "question": "그림을 배운 적이 없어도 참여할 수 있나요?",
+    "path": "/services/individual",
+    "cta": "성인 개인 미술치료 안내 보기"
+  },
+  "unfinished-drawing-art-therapy": {
+    "related": [
+      "parent-words-for-child-drawing"
+    ],
+    "question": "아이가 그림을 끝내지 않고 멈추면요?",
+    "path": "/services/child",
+    "cta": "아동·청소년 미술치료 안내 보기"
+  },
+  "safe-paper-art-therapy-room": {
+    "related": [
+      "art-therapy-not-drawing-skill"
+    ],
+    "question": "빈 종이가 부담스러우면 어디서 시작하나요?",
+    "path": "/services/individual",
+    "cta": "성인 개인 미술치료 안내 보기"
+  },
+  "child-lines-colors-art-therapy": {
+    "related": [
+      "parent-words-for-child-drawing"
+    ],
+    "question": "아이가 같은 색을 반복해서 쓰면 어떤 뜻인가요?",
+    "path": "/services/child",
+    "cta": "아동·청소년 미술치료 안내 보기"
+  },
+  "caregiver-fatigue-art-therapy": {
+    "related": [
+      "art-therapy-emotion-regulation"
+    ],
+    "question": "돌봄 중 잠깐 내 마음을 살피려면요?",
+    "path": "/services/individual",
+    "cta": "성인 개인 미술치료 안내 보기"
+  },
+  "parent-words-for-child-drawing": {
+    "related": [
+      "child-lines-colors-art-therapy",
+      "the-rabbit-listened-art-therapist-reflection"
+    ],
+    "question": "아이가 그림을 가져오면 뭐라고 말할까요?",
+    "path": "/services/child",
+    "cta": "아동·청소년 미술치료 안내 보기"
+  },
+  "art-therapy-science": {
+    "related": [
+      "anxiety-art-therapy"
+    ],
+    "question": "그림을 그린 직후의 변화가 치료 효과를 뜻하나요?",
+    "path": "/services/individual",
+    "cta": "성인 개인 미술치료 안내 보기"
+  },
+  "act-6-processes": {
+    "related": [
+      "values-vision-board"
+    ],
+    "question": "여섯 과정은 순서대로 해야 하나요?",
+    "path": "/act-approach",
+    "cta": "미술치료에 수용전념치료를 어떻게 연결하는지 보기"
+  },
+  "anxiety-art-therapy": {
+    "related": [
+      "art-therapy-science"
+    ],
+    "question": "불안을 그리다가 더 불편해지면요?",
+    "path": "/services/individual",
+    "cta": "성인 개인 미술치료 안내 보기"
+  },
+  "mindfulness-drawing": {
+    "related": [
+      "scribble-art-therapy-present-self"
+    ],
+    "question": "선을 긋다 다른 생각이 나면 어떻게 하나요?",
+    "path": "/services/individual",
+    "cta": "성인 개인 미술치료 안내 보기"
+  },
+  "trauma-art-expression": {
+    "related": [
+      "safety-neuroscience-art-therapy-reflection"
+    ],
+    "question": "힘들었던 장면을 꼭 그려야 하나요?",
+    "path": "/services/individual",
+    "cta": "성인 개인 미술치료 안내 보기"
+  },
+  "values-vision-board": {
+    "related": [
+      "act-6-processes"
+    ],
+    "question": "비전 보드를 만든 뒤에는 무엇을 하나요?",
+    "path": "/act-approach",
+    "cta": "미술치료에 수용전념치료를 어떻게 연결하는지 보기"
+  }
+}
