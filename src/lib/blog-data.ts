@@ -27,6 +27,23 @@ export const BLOG_CATEGORIES = [
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "art-therapy-clinical-neuroscience-book-review",
+    title: "뇌를 설명하는 말보다, 사람을 더 세심하게 바라보는 미술치료",
+    excerpt: "노아 하스-코헨과 리처드 카의 편저를 읽으며, 임상신경과학이 미술치료의 매체 경험·관계·표현 과정을 더 세심하게 살피도록 건네는 질문을 돌아봅니다.",
+    category: "미술치료 저서 리뷰",
+    seoKeywords: ["Art Therapy and Clinical Neuroscience", "미술치료와 임상신경과학", "미술치료 책 리뷰", "노아 하스-코헨", "리처드 카", "미술치료 매체", "치료적 관계"],
+    image: "/images/blog/art-therapy-clinical-neuroscience-book-cover.jpg",
+    date: "2026년 12월 31일",
+    author: "고은별",
+    readTime: "9분",
+    bookCover: {
+      width: 1000,
+      height: 1422,
+      sourceLabel: "Jessica Kingsley Publishers",
+      sourceUrl: "https://us.jkp.com/products/art-therapy-and-clinical-neuroscience",
+    },
+  },
+  {
     slug: "safety-neuroscience-art-therapy-reflection",
     title: "안전이 쌓일 때, 마음은 조금씩 움직입니다",
     excerpt: "심리치료의 반응성을 설명하는 신경과학 원리를 살펴보고, 반복되는 안전한 관계와 미술 표현의 경험, 치료사의 반응작업과 슈퍼비전이 지닌 의미를 돌아봅니다.",
