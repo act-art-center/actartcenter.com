@@ -18,7 +18,8 @@ export const BING_VERIFICATION = process.env.NEXT_PUBLIC_BING_VERIFICATION ?? ""
 export const DAUM_WEBMASTER = process.env.NEXT_PUBLIC_DAUM_WEBMASTER ?? "";
 
 export const CONTACT = {
-  phone: "010-####-####",
+  phone: "02-553-6217",
+  phoneHref: "tel:025536217",
   email: "actartkorea@gmail.com",
   kakao: "actartcenter",
   instagram: "@act.art.center",

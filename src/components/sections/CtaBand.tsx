@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT } from "@/lib/constants";
 import { SectionWrapper } from "@/components/shared/SectionWrapper";
 import { Container } from "@/components/shared/Container";
 
@@ -38,7 +39,10 @@ export function CtaBand() {
             </Link>
           </div>
 
-          <p className="mt-6 text-sm text-white/70">
+          <a href={CONTACT.phoneHref} className="mt-4 inline-flex min-h-11 items-center px-3 text-white font-semibold underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-white">
+            대표전화 {CONTACT.phone}
+          </a>
+          <p className="mt-2 text-sm text-white/70">
             먼저{" "}
             <Link
               href="/pricing"

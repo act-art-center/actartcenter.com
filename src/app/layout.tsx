@@ -8,6 +8,7 @@ import {
   GSC_VERIFICATION,
   NAVER_VERIFICATION,
   BING_VERIFICATION,
+  CONTACT,
 } from "@/lib/constants";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -163,8 +164,7 @@ const globalGraphSchema = {
         { "@type": "AdministrativeArea", name: "강남구" },
         { "@type": "Country", name: "대한민국" },
       ],
-      // 전화번호는 실 번호 확정 전까지 의도적으로 제외 (spec §2.6, audit P2).
-      // TODO: telephone 실값 확보 후 추가(추측 금지) — 로컬 SEO 핵심 필드.
+      telephone: CONTACT.phone,
       availableService: [
         { "@type": "Service", name: "미술치료", alternateName: "미술심리치료", serviceType: "Art Therapy" },
         { "@type": "Service", name: "ACT(수용전념) 통합 미술치료", serviceType: "Art Therapy with an integrated ACT perspective" },

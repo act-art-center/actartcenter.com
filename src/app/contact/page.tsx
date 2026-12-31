@@ -5,7 +5,7 @@ import { SectionWrapper } from "@/components/shared/SectionWrapper";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { CONTACT, SITE_NAME, SITE_URL } from "@/lib/constants";
-import { Mail, MapPin, Clock, Train, Bus, Car } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Train, Bus, Car } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "오시는 길·연락처 — ACT ART CENTER 강남센터",
@@ -86,6 +86,7 @@ const contactSchema = {
         {
           "@type": "ContactPoint",
           contactType: "customer service",
+          telephone: CONTACT.phone,
           email: "actartkorea@gmail.com",
           availableLanguage: ["Korean", "English"],
         },
@@ -101,6 +102,7 @@ const contactSchema = {
 };
 
 const contactInfo = [
+  { icon: Phone, label: "대표전화", value: CONTACT.phone, href: CONTACT.phoneHref },
   { icon: Mail, label: "이메일", value: CONTACT.email, href: `mailto:${CONTACT.email}` },
   { icon: MapPin, label: "주소", value: CONTACT.address, href: undefined },
   { icon: Clock, label: "운영방식", value: "예약 상담만 가능합니다. 영업일 기준 1~2일 내 회신드립니다.", href: undefined },

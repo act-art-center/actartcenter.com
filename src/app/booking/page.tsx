@@ -286,6 +286,9 @@ export default function BookingPage() {
             <div className="mt-8 text-center">
               <p className="text-charcoal/60 text-sm">폼이 불편하시면 아래 경로도 편하게 이용해 주세요</p>
               <div className="mt-3 flex flex-wrap justify-center gap-3">
+                <a href={CONTACT.phoneHref} className="inline-flex min-h-11 items-center px-4 py-2 bg-white text-primary-600 font-semibold text-sm rounded-lg border border-primary-100 hover:bg-primary-50 transition-colors">
+                  전화 문의 · {CONTACT.phone}
+                </a>
                 <a
                   href={`mailto:${CONTACT.email}`}
                   className="inline-flex items-center gap-1 px-4 py-2 bg-white text-primary-600 font-medium text-sm rounded-lg hover:bg-primary-50 transition-colors"
@@ -304,7 +307,7 @@ export default function BookingPage() {
                 </a>
               </div>
               <p className="mt-3 text-stone text-xs">
-                전화(방문 예약 확정 후 공유) 외에 카카오톡·기타 메신저는 사용하지 않습니다.
+                카카오톡·기타 메신저는 사용하지 않습니다.
               </p>
             </div>
           </div>
