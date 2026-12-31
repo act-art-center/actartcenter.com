@@ -12,6 +12,83 @@ Required record (replace every placeholder, not a grant of approval):
 {
   "<slug>": {
     "revision": "<digest>",
+    "writer": "<writer ID>", "auditBy": "<independent reviewer ID>", "blockersCleared": false,
+    "search": {"keyword":"<keyword>", "intent":"<intent>", "date":"YYYY-MM-DD", "source":"<research ID>", "result":"NO_DATA", "reason":"<why no data>"},
+    "followUp": {"owner":"<post-release owner>", "planRef":"<plan ID>"},
+    "stages": {
+      "01": {
+        "status": "FAIL",
+        "ref": ""
+      },
+      "02": {
+        "status": "FAIL",
+        "ref": ""
+      },
+      "03": {
+        "status": "FAIL",
+        "ref": ""
+      },
+      "04": {
+        "status": "FAIL",
+        "ref": ""
+      },
+      "05": {
+        "status": "FAIL",
+        "ref": ""
+      },
+      "06": {
+        "status": "FAIL",
+        "ref": ""
+      },
+      "07": {
+        "status": "FAIL",
+        "ref": ""
+      },
+      "08": {
+        "status": "FAIL",
+        "ref": ""
+      },
+      "09": {
+        "status": "FAIL",
+        "ref": ""
+      },
+      "10": {
+        "status": "FAIL",
+        "ref": ""
+      },
+      "11": {
+        "status": "FAIL",
+        "ref": ""
+      },
+      "12": {
+        "status": "FAIL",
+        "ref": ""
+      },
+      "13": {
+        "status": "FAIL",
+        "ref": ""
+      },
+      "14": {
+        "status": "FAIL",
+        "ref": ""
+      },
+      "15": {
+        "status": "FAIL",
+        "ref": ""
+      },
+      "16": {
+        "status": "FAIL",
+        "ref": ""
+      },
+      "17": {
+        "status": "FAIL",
+        "ref": ""
+      },
+      "18": {
+        "status": "FAIL",
+        "ref": ""
+      }
+    },
     "approval": { "by": "<authorized approver>", "copyAndImages": true, "ref": "<approval record ID>" },
     "research": { "verified": true, "sources": ["<primary source HTTPS URL>"] },
     "images": {
@@ -22,6 +99,8 @@ Required record (replace every placeholder, not a grant of approval):
   }
 }
 ```
+
+See Publishing-V2.1.md for stages 01–20. Only mark blockersCleared true when verified. Each PASS needs ref. WARNING needs ref, reason and action (02–05, 07, 10, 13, 15, 16 only); N/A requires reason (07 or 16 only). MEASURED requires integer volume; NO_DATA requires a reason. 19/20 are post-release checks, never pre-approved.
 
 Use `Stella Ko` or `Henry Oh` only after verifying explicit authorization for final copy and images. Record each distinct hero and inline asset. Keep private messages, case details, consent forms and credentials out of the repository; use opaque references to controlled records. Reviewers must verify those records, research quality, editorial accuracy, privacy and rights independently. The gate checks declarations, not their truth.
 

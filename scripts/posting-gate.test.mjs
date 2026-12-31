@@ -10,6 +10,9 @@ const post = { ...BLOG_POSTS[0], slug: "fixture-only" };
 const body = '<p>Test article</p><a href="/booking">Booking</a>';
 const check = (p = post, html = body, record) => checkPosts([p], { [p.slug]: html }, { [p.slug]: record });
 const record = {
+  stages: Object.fromEntries(Array.from({ length: 18 }, (_, i) => [String(i + 1).padStart(2, "0"), { status: "PASS", ref: "fixture" }])),
+  search: { keyword: "fixture", source: "test", intent: "test", date: "2026-01-01", result: "NO_DATA", reason: "no match" },
+  followUp: { owner: "test", planRef: "test" }, writer: "writer", auditBy: "auditor", blockersCleared: true,
   revision: check().revisions[post.slug],
   approval: { by: "Henry Oh", copyAndImages: true, ref: "fixture-approval" },
   research: { verified: true, sources: ["https://doi.org/10.1000/182"] },
@@ -17,6 +20,16 @@ const record = {
   privacy: { cleared: true, ref: "fixture-privacy" },
   humanReview: { passed: true, reviewer: "test-editor", ref: "fixture-review" },
 };
+
+test("gate distinguishes no data, missing checks and blockers", () => {
+  const run = changes => check(post, body, { ...record, ...changes });
+  for (const changes of [{ search: null }, { auditBy: "writer" }, { blockersCleared: false }, { stages: {} }, { followUp: {} }]) assert.ok(run(changes).errors.length);
+  const advisory = { status: "WARNING", reason: "limited sample", action: "revisit", ref: "fixture" };
+  assert.ok(run({ stages: { ...record.stages, "06": advisory } }).errors.length);
+  const result = run({ stages: { ...record.stages, "02": advisory, "16": { status: "N/A", reason: "no sale" } } });
+  assert.equal(result.errors.length, 0);
+  assert.equal(result.warnings.length, 1);
+});
 
 test("baseline exceptions are revision-specific", () => {
   const result = checkPosts(BLOG_POSTS, blogContent, {});

@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { BLOG_POSTS } from "../src/lib/blog-data.ts";
 import { blogContent } from "../src/lib/blog-content.ts";
 import { checkPosts } from "./posting-check.mjs";
@@ -11,6 +12,7 @@ const slugs = new Set(BLOG_POSTS.map(p => p.slug));
 for (const post of BLOG_POSTS) {
   const guide = guides[post.slug];
   if (!guide?.question?.trim() || !guide.cta?.trim() || !/^\/[a-z0-9/-]+$/.test(guide.path) ||
+      !existsSync(`src/app${guide.path}/page.tsx`) || new Set(guide.related).size !== guide.related?.length ||
       !guide.related?.length || guide.related.some(s => !slugs.has(s) || s === post.slug)) {
     errors.push(`${post.slug}: check src/lib/post-guides.json`);
   }

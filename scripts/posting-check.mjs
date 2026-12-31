@@ -53,9 +53,28 @@ function inspectBody(html, images, link, fail) {
   }
 }
 
-function verifyEvidence(record, revision, images, link, fail) {
+function verifyEvidence(record, revision, images, link, fail, warn) {
   if (!record) return fail(`missing evidence; revision ${revision}`);
-  const { approval, research, privacy, humanReview } = record;
+  const { approval, research, privacy, humanReview, stages, search, followUp } = record;
+  for (let i = 1; i <= 18; i++) {
+    const key = String(i).padStart(2, "0");
+    const item = stages?.[key];
+    if (item?.status === "PASS" && evidenceText(item.ref)) continue;
+    if ([7, 16].includes(i) && item?.status === "N/A" && evidenceText(item.reason)) continue;
+    if ([2, 3, 4, 5, 7, 10, 13, 15, 16].includes(i) && item?.status === "WARNING" &&
+        evidenceText(item.ref) && evidenceText(item.reason) && evidenceText(item.action)) {
+      warn(`stage ${key}: review advisory`);
+      continue;
+    }
+    fail(`stages ${key}: required evidence or unresolved failure`);
+  }
+  if (!evidenceText(search?.intent) || !evidenceText(search.keyword) || !evidenceText(search.source) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(search.date ?? "") || !["MEASURED", "NO_DATA"].includes(search.result) ||
+      (search.result === "NO_DATA" && !evidenceText(search.reason)) ||
+      (search.result === "MEASURED" && (!Number.isInteger(search.volume) || search.volume < 0))) fail("search evidence missing");
+  if (!evidenceText(followUp?.owner) || !evidenceText(followUp.planRef)) fail("followUp: release and monitoring plan missing");
+  if (!evidenceText(record.writer) || !evidenceText(record.auditBy) || record.writer.trim().toLowerCase() === record.auditBy.trim().toLowerCase()) fail("writer and auditBy: independent audit required");
+  if (record.blockersCleared !== true) fail("blockersCleared: unresolved blockers");
   if (record.revision !== revision) fail(`stale evidence; revision ${revision}`);
   if (!["Henry Oh", "Stella Ko"].includes(approval?.by) || approval.copyAndImages !== true || !evidenceText(approval.ref)) fail("approval required");
   if (research?.verified !== true || !Array.isArray(research.sources) || !research.sources.length) fail("verified research required");
@@ -105,7 +124,7 @@ export function checkPosts(posts, bodies, evidence) {
     const revision = hash(JSON.stringify([post, html, assets]));
     revisions[slug] = revision;
     if (legacy[slug] === revision && !Object.hasOwn(evidence, slug)) warnings.push(`${slug}: legacy evidence exception`);
-    else verifyEvidence(evidence[slug], revision, images, link, fail);
+    else verifyEvidence(evidence[slug], revision, images, link, fail, reason => warnings.push(`${slug}: ${reason}`));
   }
   return { errors, warnings, revisions };
 }
