@@ -12,7 +12,72 @@ import { postSeo, referenceUrls } from "@/lib/post-seo";
 import guides from "@/lib/post-guides.json";
 import { SITE_URL } from "@/lib/constants";
 
-const descriptionFor = (post: BlogPost) =>
+const imageSizes: Record<string, {width: number; height: number}> = {"/images/blog/art-therapy-clinical-neuroscience-book-cover.jpg": {"width": 1000, "height": 1422},
+  "/characters/therapist/two-women-walking-flowers-brush-transparent.webp": {"width": 988, "height": 1114},
+  "/images/blog/the-rabbit-listened-korean-book-cover.jpg": {"width": 1210, "height": 1200},
+  "/images/blog/art-therapy-sourcebook-book-cover.jpg": {"width": 398, "height": 500},
+  "/images/blog/handbook-art-therapy-book-cover.jpg": {"width": 335, "height": 500},
+  "/images/blog/person-centered-expressive-arts-book-cover.jpg": {"width": 317, "height": 400},
+  "/images/blog/art-therapy-neuroscience-relationships-book-cover.jpeg": {"width": 300, "height": 453},
+  "/characters/therapist/therapist-03-transparent.webp": {"width": 520, "height": 620},
+  "/characters/artty/artty-camera.jpg": {"width": 570, "height": 734},
+  "/characters/therapist/therapist-07-transparent.webp": {"width": 692, "height": 674},
+  "/images/blog/art-based-supervision-book-cover.jpg": {"width": 500, "height": 742},
+  "/images/blog/art-therapy-introduction-book-cover.jpg": {"width": 320, "height": 400},
+  "/images/blog/self-in-picture-book-cover.jpg": {"width": 279, "height": 400},
+  "/images/blog/pediatric-cancer-drawings-art-therapy-book-cover.jpg": {"width": 894, "height": 1200},
+  "/characters/therapist/therapist-seated-pink-shirt-transparent.webp": {"width": 800, "height": 780},
+  "/characters/actie/actie-holding-heart-transparent.webp": {"width": 560, "height": 610},
+  "/characters/therapist/therapist-drawing-flower-transparent.webp": {"width": 672, "height": 692},
+  "/characters/artty-watering-plant-transparent.webp": {"width": 650, "height": 650},
+  "/characters/artty/artty-reading-book-transparent.webp": {"width": 574, "height": 770},
+  "/characters/artty/artty-warm-cup-transparent.webp": {"width": 560, "height": 732},
+  "/characters/artty/artty-jumping-cheer.jpg": {"width": 647, "height": 800},
+  "/characters/artty/artty-clay-bear-transparent.webp": {"width": 580, "height": 618},
+  "/characters/therapist/therapist-drawing-response-art-transparent.webp": {"width": 270, "height": 314},
+  "/characters/artty/artty-listening-music.jpg": {"width": 568, "height": 764},
+  "/characters/artty/artty-coffee-book.jpg": {"width": 637, "height": 800},
+  "/characters/therapist/therapist-listening-session-transparent.webp": {"width": 708, "height": 676},
+  "/characters/therapist/therapist-desk-writing-transparent.webp": {"width": 538, "height": 640},
+  "/characters/actie/actie-stairs-goal-transparent.webp": {"width": 566, "height": 584},
+  "/characters/actie/actie-self-hug-acceptance-transparent.webp": {"width": 526, "height": 576},
+  "/characters/actie/actie-writing-desk-transparent.webp": {"width": 572, "height": 638},
+  "/characters/actie/actie-walking-backpack-transparent.webp": {"width": 548, "height": 626},
+  "/characters/actie/actie-values-notes-transparent.webp": {"width": 562, "height": 564}};
+const editorial: Record<string, {q: string; answer: string; source: string; url: string}> = {
+  "anxiety-art-therapy": {
+    "q": "불안을 그림으로 표현하면 어떤 도움이 될까요?",
+    "answer": "성인 대상 연구에서 시각예술치료를 받은 집단의 불안 점수가 더 낮았지만 근거의 확실성은 매우 낮았습니다. 이 글의 개별 활동에서 같은 효과를 기대할 수 있는지는 별개의 질문입니다.",
+    "source": "Huang, W. 외 (2025) · 참고문헌의 Huang, Y.를 바로잡습니다.",
+    "url": "https://doi.org/10.1111/jpm.70003"
+  },
+  "trauma-art-expression": {
+    "q": "트라우마 미술치료 연구에서 확인된 변화는 무엇인가요?",
+    "answer": "무작위 대조시험 21편을 종합한 연구에서 삶의 질 등 일부 지표는 나아졌지만, PTSD 증상의 집단 간 차이는 통계적으로 유의하지 않았습니다. 아래의 ‘일관된 효과’라는 표현은 PTSD 증상 전반에 적용하기 어렵습니다.",
+    "source": "Maddox, G. A. 외 (2024) · 참고문헌의 Maddox, B. B.를 바로잡습니다.",
+    "url": "https://doi.org/10.1002/cpp.3041"
+  },
+  "act-6-processes": {
+    "q": "ACT 연구를 미술치료에 어떻게 적용할까요?",
+    "answer": "수용전념치료 전반의 효과를 종합한 연구입니다. 여섯 과정이 서로를 강화한다는 설명과 각 미술 활동의 예시는 이론을 적용한 해석으로 구분해 읽어 주세요.",
+    "source": "Gloster 외 (2020)",
+    "url": "https://doi.org/10.1016/j.jcbs.2020.09.009"
+  },
+  "art-therapy-science": {
+    "q": "그림을 그린 직후의 변화가 오래 이어질까요?",
+    "answer": "건강한 성인 39명이 45분간 미술 활동을 한 뒤 코르티솔 수치가 평균적으로 낮아졌습니다. 대조군 없이 활동 직전과 직후를 비교한 연구여서 장기 치료 효과는 판단하기 어렵습니다.",
+    "source": "Kaimal 외 (2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5004743/"
+  },
+  "winnicott-container-art-therapy": {
+    "q": "홀딩과 담아내기는 어떻게 다른가요?",
+    "answer": "위니캇의 홀딩은 한 사람을 지탱하는 돌봄 환경에, 비온의 담아내기는 감정이 생각할 수 있는 형태로 바뀌는 관계 과정에 초점을 둡니다. 글 제목의 컨테이너 개념은 비온과 연결되며, 종이를 그릇에 비유한 부분은 미술치료에 적용한 해석입니다.",
+    "source": "비온, Learning from Experience · 서지",
+    "url": "https://openlibrary.org/works/OL2149832W/Learning_from_experience"
+  }
+};
+const descriptionFor = (post: BlogPost) => editorial[post.slug]?.answer ?? originalDescription(post);
+const originalDescription = (post: BlogPost) =>
   post.slug === "art-therapy-clinical-neuroscience-book-review"
       ? "《Art Therapy and Clinical Neuroscience》는 창작 과정과 스트레스 반응의 관계를 다룹니다. 미술치료사가 찰흙을 누르는 손의 감각에 주목하는 이유를 살펴봅니다."
       : post.excerpt;
@@ -55,8 +120,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       images: [{
         url: post.image,
-        width: post.bookCover?.width ?? 1200,
-        height: post.bookCover?.height ?? 630,
+        ...imageSizes[post.image],
         alt: post.title,
       }],
       publishedTime: publishedIso,
@@ -105,8 +169,7 @@ function buildBlogPostingSchema(post: BlogPost, content: string) {
         image: {
           "@type": "ImageObject",
           url: new URL(post.image, SITE_URL).href,
-          width: post.bookCover?.width ?? 1200,
-          height: post.bookCover?.height ?? 675,
+          ...imageSizes[post.image],
         },
         url,
         mainEntityOfPage: url,
@@ -137,6 +200,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   const content = blogContent[slug];
   const guide = guideFor(slug);
+  const note = editorial[slug];
   const preferred = guide?.related ?? [];
   const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== slug &&
     (preferred.includes(p.slug) || p.category === post.category))
@@ -158,7 +222,7 @@ export default async function BlogPostPage({ params }: Props) {
                 items={[
                   { name: "홈", href: "/" },
                   { name: "블로그", href: "/blog" },
-                  { name: post.category, href: `/blog?category=${encodeURIComponent(post.category)}` },
+                  { name: post.category, href: `/blog?category=${encodeURIComponent(post.category)}#all-posts` },
                   { name: post.title, href: `/blog/${post.slug}` },
                 ]}
                 emitJsonLd={false}
@@ -222,6 +286,14 @@ export default async function BlogPostPage({ params }: Props) {
       {/* Content */}
       <SectionWrapper bg="paper" className="pt-12">
         <Container>
+          {note && (
+            <aside className="max-w-3xl mx-auto mb-10 rounded-xl bg-cream p-6 text-night" aria-label="편집자 주">
+              <p className="text-sm font-semibold">편집자 주 · 근거와 해석</p>
+              <h2 className="my-3 font-bold text-lg">{note.q}</h2>
+              <p className="leading-relaxed">{note.answer}</p>
+              <a className="inline-block mt-3 text-sm underline underline-offset-4" href={note.url}>{note.source}</a>
+            </aside>
+          )}
           <article className="max-w-3xl mx-auto">
             <div
               className="prose prose-lg prose-neutral max-w-none
