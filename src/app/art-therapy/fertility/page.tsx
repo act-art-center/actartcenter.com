@@ -120,6 +120,7 @@ export default function FertilityPage() {
             첫 상담에서는 미술치료가 어떻게 진행되는지 궁금한 점부터 물어보세요.
             성인 개인 미술치료는 한 회기에 50분이며, 비용은 개인별로 달라 상담 후 안내합니다.
           </p>
+          <p className="mt-4 break-keep leading-relaxed">예약할 때 ‘관심 프로그램’에서 ‘개인 미술치료’를 선택해 주세요.</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link href="/booking" className="inline-flex min-h-11 items-center rounded-lg bg-white px-6 py-3 font-semibold text-primary-600 hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
               첫 무료 상담 예약하기

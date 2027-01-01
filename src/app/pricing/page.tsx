@@ -171,7 +171,7 @@ const pricing = [
   {
     service: "개인 미술심리치료 (성인)",
     duration: "50분",
-    price: "변동",
+    price: "상담 후 안내",
     note: "",
     href: "/services/individual",
   },
