@@ -34,7 +34,14 @@ export async function GET(): Promise<Response> {
   const blogUrl = `${SITE_URL}/blog`;
 
   // 최신 글이 위로 오도록 발행일 내림차순 정렬.
-  const posts = [...BLOG_POSTS].sort(
+  const posts = BLOG_POSTS.filter((post) =>
+    Boolean(blogContent[post.slug]?.trim()) &&
+    (!("status" in post) || post.status === "published") &&
+    (!("visibility" in post) || post.visibility === "public") &&
+    (!("draft" in post) || post.draft === false) &&
+    (!("private" in post) || post.private === false) &&
+    (!("published" in post) || post.published === true)
+  ).sort(
     (a, b) => dateFromKorean(b.date).getTime() - dateFromKorean(a.date).getTime(),
   );
 
