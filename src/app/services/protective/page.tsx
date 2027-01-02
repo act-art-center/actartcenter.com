@@ -8,7 +8,7 @@ import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "보호·의료 환경 미술심리치료 — 청소년 보호병동·정신과·난임 치료 파트너십",
+  title: "보호·의료 환경 미술심리치료 — 청소년 보호병동·정신과·난임 치료 과정의 정서 지원",
   description:
     "장기 치료·의료 병행 환경에서의 미술심리치료입니다. 청소년 보호병동, 정신과 입원 환경, 난임·생식의학 치료 과정 등 의료 현장 안에서 미술 매체로 정서적 고립과 심리적 압박을 안전하게 다룹니다. 기관 협력·방문 세션·의료진 커뮤니케이션 절차를 명확히 공개합니다.",
   keywords: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     type: "website",
     title: "보호·의료 환경 미술심리치료 — ACT ART CENTER",
     description:
-      "청소년 보호병동·정신과 입원·난임 치료 과정을 지원하는 의료 환경 특화 미술심리치료. 기관 파트너십과 의료진 연계 절차를 공개합니다.",
+      "청소년 보호병동·정신과 입원·난임 치료 과정을 지원하는 의료 환경 특화 미술심리치료. 기관 프로그램 협의 절차와 개인 미술치료를 안내합니다.",
     url: `${SITE_URL}/services/protective`,
     images: [
       {
@@ -526,18 +526,14 @@ export default function ProtectivePage() {
                 난임·생식의학 맥락 — 주기와 상실의 리듬
               </h2>
               <p className="mt-4 text-charcoal/70 text-sm leading-relaxed">
-                난임 치료 과정은 ‘주기’라는 고유한 시간 구조를 가집니다. 이
-                리듬을 무시한 세션 설계는 오히려 자극량을 높일 수 있기 때문에,
-                본 센터는 클리닉 일정과 세션 밀도를 함께 움직이는 구조로
-                설계합니다. Helen Greenslade Hartrick 등 국제 저술이 기록해 온
-                반복 상실·파트너 역동 주제를 한국 난임 클리닉 현장 맥락으로
-                번역하는 작업입니다.
+                기관에서 집단 미술치료를 기획할 때는 담당자와 참여 인원, 공간, 진행 일정과 비밀보장 범위를 먼저 협의합니다.
+                개인 미술치료는 ACT ART CENTER에서 한 사람의 시술 일정과 몸 상태에 맞추어 진행합니다.
               </p>
               <Link
                 href="/art-therapy/fertility"
                 className="mt-3 inline-flex min-h-11 items-center break-keep text-sm font-semibold leading-relaxed text-night underline underline-offset-4 hover:text-primary-800 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
               >
-                난임 시술 결과를 기다리는 동안, 개인 미술치료는 어떻게 진행되나요?
+                개인 상담을 원하시는 분을 위한 난임 미술치료 안내
               </Link>
               <div className="mt-6 space-y-4">
                 {infertilityFocus.map((i) => (

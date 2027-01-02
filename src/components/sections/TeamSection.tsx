@@ -71,6 +71,14 @@ export function TeamSection() {
             </Link>
           </div>
 
+          <div className="mt-6 text-center text-sm leading-relaxed text-charcoal/80 break-keep">
+            <p>고은별 미술치료사는 난임센터에서의 임상 경험을 바탕으로 시술 결과를 기다리는 동안의 마음을 함께 살핍니다.</p>
+            <div className="mt-2 flex flex-wrap justify-center gap-x-6 font-medium text-night underline-offset-4">
+              <Link className="inline-flex min-h-11 items-center underline" href="/services/individual">성인 개인 미술치료</Link>
+              <Link className="inline-flex min-h-11 items-center underline" href="/art-therapy/fertility">난임 과정의 개인 미술치료</Link>
+            </div>
+          </div>
+
           {/* Cross-link — team → booking */}
           <p className="mt-8 text-sm text-center text-charcoal/70 leading-relaxed">
             ACT ART CENTER 에서 진행하는 미술심리치료 프로그램이 궁금하시다면, 먼저{" "}

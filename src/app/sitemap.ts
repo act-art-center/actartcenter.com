@@ -5,9 +5,9 @@ import { BLOG_POSTS } from "@/lib/blog-data";
 // 페이지별 최근 수정일 하드코딩 맵. 페이지 내용이 의미 있게 변경되면 업데이트.
 // ISO 8601 (YYYY-MM-DD). B2 spec §18.3 규정.
 const PAGE_LAST_MODIFIED: Record<string, string> = {
-  "/": "2026-07-24",
+  "/": "2027-01-02",
   "/art-therapy": "2026-12-27",
-  "/art-therapy/fertility": "2026-12-30",
+  "/art-therapy/fertility": "2027-01-02",
   "/blog/art-therapy-science": "2026-12-27",
   "/act-approach": "2026-04-19",
   "/services": "2026-04-19",
@@ -18,10 +18,10 @@ const PAGE_LAST_MODIFIED: Record<string, string> = {
   "/services/open-studio": "2026-07-20",
   "/services/drawing-assessment": "2026-07-20",
   "/services/tci": "2026-07-29",
-  "/services/protective": "2026-04-15",
+  "/services/protective": "2027-01-02",
   "/services/emotional": "2026-04-15",
   "/services/depth": "2026-04-15",
-  "/team": "2026-04-19",
+  "/team": "2027-01-02",
   "/pricing": "2026-07-29",
   "/faq": "2026-04-19",
   "/blog": "2026-04-19",

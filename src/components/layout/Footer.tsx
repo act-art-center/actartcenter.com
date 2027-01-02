@@ -119,7 +119,7 @@ export function Footer() {
               <li className="pt-2">
                 <a
                   href={`mailto:${CONTACT.email}`}
-                  className="text-sm text-stone/70 hover:text-white transition-colors leading-snug"
+                  className="min-w-0 [overflow-wrap:anywhere] text-sm text-stone/70 hover:text-white transition-colors leading-snug"
                 >
                   {CONTACT.email}
                 </a>

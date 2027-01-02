@@ -241,6 +241,12 @@ export default function TeamPage() {
                 <p className="text-charcoal/70 text-sm leading-relaxed">{member.bio}</p>
               </div>
 
+              <section className="mt-6 rounded-xl bg-cream p-5 text-sm leading-relaxed text-charcoal/80">
+                <h2 className="mb-3 font-semibold text-night">난임센터 임상과 미술치료 프로그램 기획</h2>
+                <p>차 여성의학연구소 분당·서울역 난임센터에서 인턴으로 미술치료 임상 경험을 쌓았습니다. 미술과 임상미술치료를 공부하며 익힌 매체의 특성을 살려, 난임 치료 중인 성인이 기다림과 불확실성을 표현하고 자신을 돌보는 방법을 찾아가는 집단 미술치료 프로그램을 기획했습니다.</p>
+                <Link className="mt-2 inline-flex min-h-11 items-center font-medium text-night underline underline-offset-4" href="/art-therapy/fertility">난임 과정의 개인 미술치료 안내</Link>
+              </section>
+
               {/* Credentials */}
               <div className="mt-6 p-5 bg-white rounded-xl" style={{ border: "1px solid rgba(196, 191, 183, 0.18)" }}>
                 <h2 className="text-night font-semibold text-sm mb-3">자격증</h2>
@@ -267,7 +273,7 @@ export default function TeamPage() {
                   {[
                     "현 사회복지법인 OO원 아동양육시설 임상",
                     "현 용인 세브란스 병원 정신건강의학과 입원병동 인턴",
-                    "현 차 여성의학연구소 서울역 난임센터 인턴",
+                    "차 여성의학연구소 서울역 난임센터 인턴",
                     "OO병원 정신건강의학과 보호병동 및 외래",
                     "OO병원 병원형Wee센터 보호병동 인턴",
                     "차 여성의학연구소 분당 난임센터 인턴",
